@@ -10,29 +10,21 @@
     />
     <link rel="stylesheet" href="/css/style.css" />
   </head>
-  <body class="d-flex flex-column min-vh-100 bg-light">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <body class="garden-body">
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-transparent position-absolute top-0 start-0 end-0 z-3 py-3"
+    >
       <div class="container">
-        <a class="navbar-brand fw-bold" href="/">StockFlow IMS</a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
-            <li class="nav-item">
-              <a class="nav-link" href="#features">Features</a>
-            </li>
-            <li class="nav-item">
-              <a class="btn btn-primary btn-sm px-3" href="/login"
-                >Staff / Admin Login</a
-              >
-            </li>
-          </ul>
+        <a class="navbar-brand fw-semibold text-white garden-brand" href="/">
+          Manaoag Garden Center
+        </a>
+        <div class="ms-auto">
+          <a
+            href="/login"
+            class="btn btn-sm btn-outline-light rounded-pill px-3"
+          >
+            Staff Login
+          </a>
         </div>
       </div>
     </nav>

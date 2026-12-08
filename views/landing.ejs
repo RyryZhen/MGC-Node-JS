@@ -1,99 +1,69 @@
 <%- include('partials/header') %>
 
-<main class="flex-grow-1">
-  <!-- Hero Section -->
-  <section class="py-5 bg-white border-bottom">
-    <div class="container py-4">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-7">
-          <span class="badge bg-primary-subtle text-primary mb-2 px-3 py-2"
-            >Inventory & Stock Control</span
-          >
-          <h1 class="display-5 fw-bold text-dark mb-3">
-            Track stock, categories, and suppliers in one place.
-          </h1>
-          <p class="lead text-muted mb-4">
-            A role-based inventory management platform built for fast stock
-            lookups, low-stock alerts, and secure supplier record handling.
-          </p>
-          <div class="d-flex gap-3">
-            <a href="/login" class="btn btn-primary btn-lg px-4"
-              >Sign In to Dashboard</a
-            >
-            <a href="#features" class="btn btn-outline-secondary btn-lg px-4"
-              >Explore Features</a
-            >
-          </div>
-        </div>
-        <div class="col-lg-5">
-          <div class="card border-0 shadow-sm bg-dark text-white p-4 rounded-3">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <span class="text-uppercase small text-secondary fw-semibold"
-                >System Status</span
-              >
-              <span class="badge bg-success">Online</span>
-            </div>
-            <div class="border-top border-secondary pt-3">
-              <div class="d-flex justify-content-between mb-2">
-                <span class="text-secondary">Role Access</span>
-                <span>Admin & Staff</span>
-              </div>
-              <div class="d-flex justify-content-between mb-2">
-                <span class="text-secondary">Data Security</span>
-                <span>Bcrypt + AES-256-GCM</span>
-              </div>
-              <div class="d-flex justify-content-between">
-                <span class="text-secondary">Database</span>
-                <span>MongoDB Atlas Ready</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section
+  class="garden-hero d-flex align-items-center justify-content-center text-center text-white"
+>
+  <div class="garden-overlay"></div>
+  <div class="container position-relative z-2 px-4">
+    <p class="text-uppercase small letter-spacing mb-2 garden-eyebrow">
+      Home &amp; Garden Nursery
+    </p>
+    <h1 class="display-4 fw-semibold mb-3">Welcome to Manaoag Garden Center</h1>
+    <p class="lead mx-auto mb-4 garden-subtitle">
+      Bringing warmth and color home with varieties of blooming
+      <strong>bougainvilleas</strong> and <strong>gumamelas</strong>.
+    </p>
+    <a
+      href="#explore"
+      class="btn btn-light btn-lg rounded-pill px-5 py-2 fw-medium garden-explore-btn"
+    >
+      Explore
+    </a>
+  </div>
+</section>
 
-  <!-- Features Section -->
-  <section id="features" class="py-5">
-    <div class="container">
-      <h2 class="h4 fw-bold text-center mb-4">Core System Capabilities</h2>
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="card h-100 border-0 shadow-sm">
-            <div class="card-body p-4">
-              <h3 class="h5 fw-bold">Product & Category CRUD</h3>
-              <p class="text-muted mb-0">
-                Create, update, inspect, and organize inventory items linked
-                directly to structured product categories.
-              </p>
-            </div>
+<section id="explore" class="py-5 garden-showcase">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <h2 class="h3 fw-semibold mb-2">Grown for Everyday Spaces</h2>
+      <p class="text-muted mx-auto mb-0" style="max-width: 540px">
+        From sunny front yards to cozy patios, discover our favorite
+        bougainvillea and gumamela varieties.
+      </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-5">
+        <div class="card h-100 border-0 shadow-sm rounded-4 garden-card">
+          <div class="card-body p-4">
+            <span class="badge rounded-pill bg-success-subtle text-success mb-2"
+              >Bougainvilleas</span
+            >
+            <h3 class="h5 fw-semibold">Vibrant Climbing &amp; Potted Blooms</h3>
+            <p class="text-muted mb-0">
+              Lively shades of magenta, pink, orange, white, and bi-color bracts
+              that thrive in warm sunlight and brighten any yard or balcony.
+            </p>
           </div>
         </div>
-        <div class="col-md-4">
-          <div class="card h-100 border-0 shadow-sm">
-            <div class="card-body p-4">
-              <h3 class="h5 fw-bold">Instant Search & Filtering</h3>
-              <p class="text-muted mb-0">
-                Filter products by keyword, category, or stock availability
-                status with real-time dashboard counts.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card h-100 border-0 shadow-sm">
-            <div class="card-body p-4">
-              <h3 class="h5 fw-bold">Role-Based Security</h3>
-              <p class="text-muted mb-0">
-                Session-backed authentication with separate Admin and Staff
-                permissions plus encrypted sensitive notes.
-              </p>
-            </div>
+      </div>
+
+      <div class="col-md-5">
+        <div class="card h-100 border-0 shadow-sm rounded-4 garden-card">
+          <div class="card-body p-4">
+            <span class="badge rounded-pill bg-warning-subtle text-dark mb-2"
+              >Gumamelas</span
+            >
+            <h3 class="h5 fw-semibold">Classic &amp; Tropical Hibiscus</h3>
+            <p class="text-muted mb-0">
+              Lush foliage with striking red, yellow, peach, and multi-petal
+              blossoms that add a welcoming, homegrown touch to garden beds.
+            </p>
           </div>
         </div>
       </div>
     </div>
-  </section>
-</main>
+  </div>
+</section>
 
 <%- include('partials/footer') %>
