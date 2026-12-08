@@ -1,0 +1,99 @@
+<%- include('partials/header') %>
+
+<main class="flex-grow-1">
+  <!-- Hero Section -->
+  <section class="py-5 bg-white border-bottom">
+    <div class="container py-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge bg-primary-subtle text-primary mb-2 px-3 py-2"
+            >Inventory & Stock Control</span
+          >
+          <h1 class="display-5 fw-bold text-dark mb-3">
+            Track stock, categories, and suppliers in one place.
+          </h1>
+          <p class="lead text-muted mb-4">
+            A role-based inventory management platform built for fast stock
+            lookups, low-stock alerts, and secure supplier record handling.
+          </p>
+          <div class="d-flex gap-3">
+            <a href="/login" class="btn btn-primary btn-lg px-4"
+              >Sign In to Dashboard</a
+            >
+            <a href="#features" class="btn btn-outline-secondary btn-lg px-4"
+              >Explore Features</a
+            >
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm bg-dark text-white p-4 rounded-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="text-uppercase small text-secondary fw-semibold"
+                >System Status</span
+              >
+              <span class="badge bg-success">Online</span>
+            </div>
+            <div class="border-top border-secondary pt-3">
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-secondary">Role Access</span>
+                <span>Admin & Staff</span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-secondary">Data Security</span>
+                <span>Bcrypt + AES-256-GCM</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span class="text-secondary">Database</span>
+                <span>MongoDB Atlas Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-5">
+    <div class="container">
+      <h2 class="h4 fw-bold text-center mb-4">Core System Capabilities</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+              <h3 class="h5 fw-bold">Product & Category CRUD</h3>
+              <p class="text-muted mb-0">
+                Create, update, inspect, and organize inventory items linked
+                directly to structured product categories.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+              <h3 class="h5 fw-bold">Instant Search & Filtering</h3>
+              <p class="text-muted mb-0">
+                Filter products by keyword, category, or stock availability
+                status with real-time dashboard counts.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+              <h3 class="h5 fw-bold">Role-Based Security</h3>
+              <p class="text-muted mb-0">
+                Session-backed authentication with separate Admin and Staff
+                permissions plus encrypted sensitive notes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
