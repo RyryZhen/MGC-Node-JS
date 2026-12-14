@@ -1,23 +1,31 @@
-const express = require("express");
 const path = require("path");
-const indexRoutes = require("./routes/indexRoutes");
+const express = require("express");
+const session = require("express-session");
+const connectDB = require("./config/connection");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const indexRoutes = require("./routes/indexRoutes");
 
-// View engine setup
+connectDB();
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-// Middleware
+// Must be BEFORE routes
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
-// Routes
+app.use(
+  session({
+    secret: "mysupersecretkey",
+    resave: false,
+    saveUninitialized: true,
+  }),
+);
+
 app.use("/", indexRoutes);
 
-// Start server
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });

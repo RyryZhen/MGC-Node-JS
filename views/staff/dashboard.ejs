@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="garden-body bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-semibold garden-brand" href="/dashboard">
+          LeafSync - Manaoag Garden Center
+        </a>
+        <div class="d-flex align-items-center gap-3 ms-auto">
+          <% if (user) { %>
+            <span class="text-white small">
+              <strong><%= user.username %></strong> (<%= user.role %>)
+            </span>
+          <% } %>
+          <form action="/logout" method="POST" class="m-0">
+            <button type="submit" class="btn btn-sm btn-outline-light rounded-pill px-3">
+              Logout
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-4">
+      <% if (successMessage) { %>
+        <div class="alert alert-success rounded-3" role="alert">
+          <%= successMessage %>
+        </div>
+      <% } %>
+
+      <% if (errors?.general) { %>
+        <div class="alert alert-danger rounded-3" role="alert">
+          <%= errors.general.message %>
+        </div>
+      <% } %>
+
+      <!-- Status Cards -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-6">
+          <div class="card border-0 border-start border-4 border-success shadow-sm rounded-3 p-4">
+            <div class="text-muted small fw-bold text-uppercase">Available Species</div>
+            <div class="fs-2 fw-bold text-dark"><%= plants.length %></div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card border-0 border-start border-4 border-danger shadow-sm rounded-3 p-4">
+            <div class="text-muted small fw-bold text-uppercase">Low Stock Alerts</div>
+            <div class="fs-2 fw-bold text-danger"><%= lowStock.length %></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sales Transaction Module -->
+      <div class="card border-0 shadow-sm rounded-4 p-4 mb-5">
+        <h2 class="h5 fw-bold mb-3">New Sales Transaction</h2>
+
+        <form action="/sales" method="POST" class="row g-3 align-items-end">
+          <div class="col-md-5">
+            <label for="plant_id" class="form-label small fw-bold text-uppercase">
+              Select Plant
+            </label>
+            <select id="plant_id" name="plant_id" class="form-select" required>
+              <option value="" disabled <%= !formData?.plant_id ? "selected" : "" %>>
+                Choose a plant...
+              </option>
+              <% plants.forEach((plant) => { %>
+                <option
+                  value="<%= plant._id %>"
+                  <%= String(formData?.plant_id) === String(plant._id) ? "selected" : "" %>
+                  <%= plant.stock <= 0 ? "disabled" : "" %>
+                >
+                  <%= plant.name %> (In Stock: <%= plant.stock %>)
+                </option>
+              <% }) %>
+            </select>
+            <% if (errors?.plant_id) { %>
+              <div class="text-danger small mt-1"><%= errors.plant_id.message %></div>
+            <% } %>
+          </div>
+
+          <div class="col-md-4">
+            <label for="quantity" class="form-label small fw-bold text-uppercase">
+              Quantity to Sell
+            </label>
+            <input
+              type="number"
+              id="quantity"
+              name="quantity"
+              min="1"
+              class="form-control"
+              placeholder="0"
+              value="<%= formData?.quantity || '' %>"
+              required
+            />
+            <% if (errors?.quantity) { %>
+              <div class="text-danger small mt-1"><%= errors.quantity.message %></div>
+            <% } %>
+          </div>
+
+          <div class="col-md-3">
+            <button type="submit" class="btn btn-success w-100 fw-semibold py-2 rounded-3">
+              Complete Transaction
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Plant Quick-Reference Gallery -->
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h5 fw-bold mb-0">Plant Inventory Reference</h2>
+        <span class="text-muted small fst-italic">View only mode for Staff</span>
+      </div>
+
+      <div class="row g-4">
+        <% plants.forEach((plant) => { %>
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+              <div class="ratio ratio-1x1 position-relative bg-light">
+                <img
+                  src="/uploads/<%= plant.image || 'default-plant.jpg' %>"
+                  class="w-100 h-100 object-fit-cover"
+                  alt="<%= plant.name %>"
+                />
+                <% if (plant.stock <= 5 && plant.stock > 0) { %>
+                  <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2 rounded-pill">
+                    LOW STOCK
+                  </span>
+                <% } else if (plant.stock <= 0) { %>
+                  <span class="badge bg-danger position-absolute top-0 end-0 m-2 rounded-pill">
+                    OUT OF STOCK
+                  </span>
+                <% } %>
+              </div>
+
+              <div class="card-body d-flex flex-column">
+                <span class="text-success fw-bold text-uppercase" style="font-size: 0.7rem;">
+                  <%= plant.category %>
+                </span>
+                <h3 class="h6 fw-bold text-truncate mt-1"><%= plant.name %></h3>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
+                  <span class="text-success fw-bold">
+                    ₱<%= Number(plant.price).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
+                  </span>
+                  <span class="text-muted small">Qty: <%= plant.stock %></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </main>
+  </body>
+</html>
